@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The Briefing editions archive.">
+    <title>Briefing</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, sans-serif;
+        color: #17212b;
+        background: #f5f4ef;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+      }
+
+      main {
+        width: min(100%, 42rem);
+        padding: clamp(2rem, 8vw, 5rem);
+        border: 1px solid #d9d8d1;
+        background: #fffefa;
+      }
+
+      p {
+        max-width: 34rem;
+        line-height: 1.65;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(3rem, 12vw, 6rem);
+        letter-spacing: -0.07em;
+        line-height: 1;
+      }
+
+      a {
+        display: inline-block;
+        margin-top: 1rem;
+        padding-bottom: 0.2rem;
+        border-bottom: 2px solid currentColor;
+        color: inherit;
+        font-weight: 650;
+        text-decoration: none;
+      }
+
+      a:focus-visible {
+        outline: 3px solid #2563eb;
+        outline-offset: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Briefing</h1>
+      <p>Clear, concise editions to keep you up to date.</p>
+      <a href="editions/">Browse editions</a>
+    </main>
+  </body>
+</html>
