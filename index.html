@@ -25,7 +25,7 @@ layout: null
     {% assign stamps = "" %}
     {% for file in site.static_files %}
       {% assign folder = file.path | split: "/" %}
-      {% assign suffix = file.name | slice: -13, 13 %}
+      {% assign suffix = file.name | slice: -14, 14 %}
       {% if folder[1] == "editions" and folder.size == 3 and suffix == "-briefing.html" %}
         {% assign stamp = file.name | remove: "-briefing.html" %}
         {% assign stamps = stamps | append: stamp | append: "|" %}
