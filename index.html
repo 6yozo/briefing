@@ -1,70 +1,53 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="The Briefing editions archive.">
-    <title>Briefing</title>
-    <style>
-      :root {
-        color-scheme: light;
-        font-family: system-ui, sans-serif;
-        color: #17212b;
-        background: #f5f4ef;
-      }
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Briefing archive</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { max-width: 38rem; margin: 3rem auto; padding: 0 1rem;
+           font: 1.1rem/1.6 system-ui, sans-serif; }
+    ul { list-style: none; padding: 0; }
+    li { margin: .4rem 0; }
+    li:first-child { font-weight: 700; }
+    a { display: inline-block; padding: .3rem 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Briefing archive</h1>
+    <p>All times are Budapest local time.</p>
 
-      * {
-        box-sizing: border-box;
-      }
+    {% assign stamps = "" %}
+    {% for file in site.static_files %}
+      {% assign folder = file.path | split: "/" %}
+      {% assign suffix = file.name | slice: -13, 13 %}
+      {% if folder[1] == "editions" and folder.size == 3 and suffix == "-briefing.html" %}
+        {% assign stamp = file.name | remove: "-briefing.html" %}
+        {% assign stamps = stamps | append: stamp | append: "|" %}
+      {% endif %}
+    {% endfor %}
 
-      body {
-        min-height: 100vh;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        padding: 2rem;
-      }
-
-      main {
-        width: min(100%, 42rem);
-        padding: clamp(2rem, 8vw, 5rem);
-        border: 1px solid #d9d8d1;
-        background: #fffefa;
-      }
-
-      p {
-        max-width: 34rem;
-        line-height: 1.65;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(3rem, 12vw, 6rem);
-        letter-spacing: -0.07em;
-        line-height: 1;
-      }
-
-      a {
-        display: inline-block;
-        margin-top: 1rem;
-        padding-bottom: 0.2rem;
-        border-bottom: 2px solid currentColor;
-        color: inherit;
-        font-weight: 650;
-        text-decoration: none;
-      }
-
-      a:focus-visible {
-        outline: 3px solid #2563eb;
-        outline-offset: 4px;
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>Briefing</h1>
-      <p>Clear, concise editions to keep you up to date.</p>
-      <a href="editions/">Browse editions</a>
-    </main>
-  </body>
+    {% assign editions = stamps | split: "|" | sort | reverse %}
+    <ul>
+      {% for stamp in editions %}
+        <li>
+          <a href="editions/{{ stamp | escape }}-briefing.html">
+            {% if forloop.first %}Latest · {% endif %}
+            {{ stamp | slice: 0, 10 }}
+            {% if stamp.size == 15 %}
+              · {{ stamp | slice: 11, 2 }}:{{ stamp | slice: 13, 2 }}
+            {% endif %}
+          </a>
+        </li>
+      {% else %}
+        <li>No editions yet.</li>
+      {% endfor %}
+    </ul>
+  </main>
+</body>
 </html>
